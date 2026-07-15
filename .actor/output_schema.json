@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "BuiltIn Jobs Scraper Output",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "dataset": {
+            "title": "Extracted Jobs",
+            "type": "string",
+            "description": "Dataset containing scraped tech job postings",
+            "template": "default"
+        }
+    }
+}

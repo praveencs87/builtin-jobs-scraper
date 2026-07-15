@@ -1,0 +1,48 @@
+{
+    "actorSpecification": 1,
+    "name": "builtin-jobs-scraper",
+    "title": "BuiltIn Jobs Scraper",
+    "description": "Scrape tech jobs, startup roles, and salary ranges from BuiltIn (NYC, Austin, Chicago, etc.). Ideal for HR tech, recruitment, and talent intelligence.",
+    "version": "1.0",
+    "isPublic": true,
+    "seoTitle": "BuiltIn Jobs Scraper: Extract Tech & Startup Roles",
+    "seoDescription": "Scrape BuiltIn to extract tech startup jobs, salaries, company perks, and remote roles. Perfect for recruitment agencies and talent intelligence platforms.",
+    "categories": ["JOBS", "DATA_EXTRACTION", "LEAD_GENERATION"],
+    "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 2048
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "../Dockerfile",
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 4096,
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingEvents": [
+        {
+            "eventName": "apify-actor-start",
+            "pricePerEvent": 0.00005,
+            "description": "Charged once when Actor starts"
+        },
+        {
+            "eventName": "lead-extracted",
+            "pricePerEvent": 0.002,
+            "description": "Charged per job extracted"
+        }
+    ],
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Extracted Jobs Dataset",
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": ["jobTitle", "companyName", "location", "salaryRange", "url"]
+                    }
+                }
+            }
+        }
+    }
+}
